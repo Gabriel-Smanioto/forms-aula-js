@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Aula de JS - Gabriel Smanioto</title>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>aula de js 19/11 Gabriel Smanioto</h1>
+            <p>O objetivo é criar um formulário de cadastro que valide os seguintes campos usando JavaScript</p>
+        </header>
+
+        <form id="formsDeCadastro">
+            <div class="inputs-forms">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" required placeholder="Seu nome completo">
+            </div>
+
+            <div class="inputs-forms">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" required placeholder="exemplo@email.com">
+            </div>
+
+            <div class="inputs-forms">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" required placeholder="Mínimo de 8 caracteres">
+            </div>
+
+            <div class="inputs-forms">
+                <label for="confirmar_senha">Confirmarr Senha</label>
+                <input type="password" id="confirmar_senha" name="confirmar_senha" required
+                    placeholder="Repita a senha">
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="residente" name="residente">
+                <label for="residente">Residente no Brasil</label>
+            </div>
+
+            <button type="submit">Cadastrar</button>
+        </form>
+    </div>
+
+    <script>
+
+        document.getElementById('formsDeCadastro').addEventListener('submit', submitForm);
+
+        function submitForm(eventDoForms) {
+            // Impedimos o envio padrão do formulário para que o JS o controle
+            eventDoForms.preventDefault();
+
+            // 1. Faz a captura dos valores dos inputs e campos
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('senha').value;
+            const confirmar_senha = document.getElementById('confirmar_senha').value;
+
+            // Para checkbox, capturamos a propriedade 'checked' (true ou false) - obs: o vscode nao estava me 
+            // recomendando essa propriedade, por isso demorei para encontrar
+
+            const residente = document.getElementById('residente').checked;
+
+            // --- V A L I D A Ç Õ E S ---
+
+            // 2. Validação do Nome (mínimo de 3 caracteres)
+            if (nome.length < 3) {
+                alert('O Nome deve ter pelo menos 3 caracteres.');
+                return; // LEMBRETEE - o return encerra o processo
+            }
+
+            // 3. Validação de Senha (mínimo de 8 caracteres)
+            if (senha.length < 8) {
+                alert('A Senha deve ter no mínimo 8 caracteres.');
+                return;
+            }
+
+            // 4. validação de senha
+            // confirma se os dois campos de senhas são iguais
+            if (senha !== confirmar_senha) {
+                alert('As senhas não coincidem. Digite novamente!');
+                return;
+            }
+
+            // 5. Validação do checkbox (obrigatótio)
+            // LEMBRETE - o sinal '!' nega a condição. Se residente for false, o if é acionado.
+            if (!residente) {
+                alert('Confirme se você reside no Brasil.');
+                return;
+            }
+
+            // se o usuario chegou até aqui, todos os campos estão validados
+            // nisso o sistema envia o formulário
+            alert('Prontinhoo!! Cadastro realizado com sucesso!');
+
+            // depois mandamos para uma api usando fetch 
+        }
+
+    </script>
+
+</body>
+
+</html>
